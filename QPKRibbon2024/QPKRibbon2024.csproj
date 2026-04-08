@@ -15,7 +15,7 @@
 		<DefineConstants>REVIT2024</DefineConstants>
 		<Platforms>AnyCPU;x64;x86</Platforms>
 
-		<!-- Deployment locations -->
+		<!-- Deployment locationsa adf -->
 		<RevitYear>2024</RevitYear>
 		<RevitAddinRoot>C:\ProgramData\Autodesk\Revit\Addins\$(RevitYear)\</RevitAddinRoot>
 		<RevitAddinDir>$(RevitAddinRoot)QPK\</RevitAddinDir>
