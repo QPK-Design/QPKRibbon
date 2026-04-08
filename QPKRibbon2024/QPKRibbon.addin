@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<RevitAddIns>
+	<AddIn Type="Application">
+		<Name>QPK Ribbon</Name>
+
+		<Assembly>C:\ProgramData\Autodesk\Revit\Addins\2024\QPK\QPKRibbon.dll</Assembly>
+
+		<FullClassName>QPKRibbon.ExternalApp</FullClassName>
+
+		<AddInId>64C36CFF-D36F-4B3B-B231-BAC2C480B729</AddInId>
+
+		<VendorId>QPK</VendorId>
+		<VendorDescription>QPK Revit Tools</VendorDescription>
+	</AddIn>
+</RevitAddIns>

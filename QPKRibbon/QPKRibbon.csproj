@@ -1,0 +1,58 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>QPKRibbon</RootNamespace>
+    <AssemblyName>QPKRibbon</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+	<Platforms>x64</Platforms>
+
+    <!-- Deployment locations -->
+    <RevitYear>2025</RevitYear>
+    <RevitAddinRoot>C:\ProgramData\Autodesk\Revit\Addins\$(RevitYear)\</RevitAddinRoot>
+    <RevitAddinDir>$(RevitAddinRoot)QPK\</RevitAddinDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="RevitAPI">
+      <HintPath>..\..\..\..\..\..\Program Files\Autodesk\Revit 2025\RevitAPI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RevitAPIUI">
+      <HintPath>..\..\..\..\..\..\Program Files\Autodesk\Revit 2025\RevitAPIUI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Example: reference the tool project that contains ShowMainWindowCommand -->
+  <!-- Adjust the path to match your actual solution structure -->
+  <!-- <ItemGroup>
+    <ProjectReference Include="..\QPK Keynote Manager\QPK Keynote Manager.csproj" />
+  </ItemGroup> -->
+
+  <Target Name="DeployToRevit" AfterTargets="Build">
+    <MakeDir Directories="$(RevitAddinRoot)" />
+    <MakeDir Directories="$(RevitAddinDir)" />
+    <MakeDir Directories="$(RevitAddinDir)Resources" />
+
+    <ItemGroup>
+      <DeployDlls Include="$(OutDir)*.dll" />
+      <DeployPdbs Include="$(OutDir)*.pdb" Condition="'$(Configuration)' == 'Debug'" />
+      <ResourceFiles Include="$(ProjectDir)Resources\**\*.*" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(DeployDlls)" DestinationFolder="$(RevitAddinDir)" SkipUnchangedFiles="true" />
+
+    <Copy SourceFiles="@(DeployPdbs)" DestinationFolder="$(RevitAddinDir)" SkipUnchangedFiles="true" Condition="'@(DeployPdbs)' != ''" />
+
+    <Copy SourceFiles="$(ProjectDir)QPKRibbon.addin" DestinationFiles="$(RevitAddinRoot)QPKRibbon.addin" SkipUnchangedFiles="true" />
+
+    <Copy SourceFiles="@(ResourceFiles)" DestinationFiles="@(ResourceFiles->'$(RevitAddinDir)Resources\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" Condition="'@(ResourceFiles)' != ''" />
+  </Target>
+
+  <Import Project="..\QPKRibbonShared\QPKRibbonShared.projitems" Label="Shared" />
+
+</Project>
