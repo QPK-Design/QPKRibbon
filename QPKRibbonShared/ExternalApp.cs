@@ -19,7 +19,7 @@ namespace QPKRibbon
 
                 RibbonPanel generalPanel = GetOrCreatePanel(application, TabName, "QPK Addins");
 
-                // AddKeynoteManagerButton(generalPanel);
+                AddKeynoteManagerButton(generalPanel);
 
                 return Result.Succeeded;
             }
@@ -58,30 +58,30 @@ namespace QPKRibbon
             return application.CreateRibbonPanel(tabName, panelName);
         }
 
-        //private static void AddKeynoteManagerButton(RibbonPanel panel)
-        //{
-        //    string assemblyPath = typeof(QPK_Keynote_Manager.ShowMainWindowCommand).Assembly.Location;
-        //    string className = typeof(QPK_Keynote_Manager.ShowMainWindowCommand).FullName;
+        private static void AddKeynoteManagerButton(RibbonPanel panel)
+        {
+            string ribbonFolder = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? string.Empty;
+            string assemblyPath = Path.Combine(ribbonFolder, "QPKFindReplace.dll");
+            string className = "QPK_Keynote_Manager.ShowMainWindowCommand";
 
-        //    PushButtonData buttonData = new PushButtonData(
-        //        "QPK_KeynoteManager",
-        //        "Keynote\nManager",
-        //        assemblyPath,
-        //        className
-        //    );
+            PushButtonData buttonData = new PushButtonData(
+                "QPK_KeynoteManager",
+                "Keynote\nManager",
+                assemblyPath,
+                className
+            );
 
-        //    buttonData.ToolTip = "Open the QPK Keynote Manager.";
+            buttonData.ToolTip = "Open the QPK Keynote Manager.";
 
-        //    string uiAssemblyFolder = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? string.Empty;
-        //    string imagePath = Path.Combine(uiAssemblyFolder, "Resources", "QPKKNM_32.png");
+            string imagePath = Path.Combine(ribbonFolder, "Resources", "QPKKNM_32.png");
 
-        //    if (File.Exists(imagePath))
-        //    {
-        //        buttonData.LargeImage = LoadPng(imagePath);
-        //    }
+            if (File.Exists(imagePath))
+            {
+                buttonData.LargeImage = LoadPng(imagePath);
+            }
 
-        //    panel.AddItem(buttonData);
-        //}
+            panel.AddItem(buttonData);
+        }
 
         private static BitmapImage LoadPng(string path)
         {

@@ -11,4 +11,9 @@
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)ExternalApp.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Content Include="$(MSBuildThisFileDirectory)Resources\QPKKNM_16.png" />
+    <Content Include="$(MSBuildThisFileDirectory)Resources\QPKKNM_32.png" />
+    <Content Include="$(MSBuildThisFileDirectory)Resources\QPKKNM_64.png" />
+  </ItemGroup>
 </Project>
