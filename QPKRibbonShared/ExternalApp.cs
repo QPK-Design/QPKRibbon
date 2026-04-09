@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Linq;
 using System.Reflection;
 using System.Windows.Media.Imaging;
 using Autodesk.Revit.UI;
@@ -20,6 +19,7 @@ namespace QPKRibbon
                 RibbonPanel generalPanel = GetOrCreatePanel(application, TabName, "QPK Addins");
 
                 AddKeynoteManagerButton(generalPanel);
+                AddWorksetManagerButton(generalPanel);
 
                 return Result.Succeeded;
             }
@@ -74,6 +74,31 @@ namespace QPKRibbon
             buttonData.ToolTip = "Open the QPK Keynote Manager.";
 
             string imagePath = Path.Combine(ribbonFolder, "Resources", "QPKKNM_32.png");
+
+            if (File.Exists(imagePath))
+            {
+                buttonData.LargeImage = LoadPng(imagePath);
+            }
+
+            panel.AddItem(buttonData);
+        }
+
+        private static void AddWorksetManagerButton(RibbonPanel panel)
+        {
+            string ribbonFolder = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? string.Empty;
+            string assemblyPath = Path.Combine(ribbonFolder, "QPKSmallAddins.dll");
+            string className = "QPKSmallAddins.WorksetPreloader";
+
+            PushButtonData buttonData = new PushButtonData(
+                "QPK_WorksetManager",
+                "Workset\nManager",
+                assemblyPath,
+                className
+            );
+
+            buttonData.ToolTip = "Create the predefined QPK worksets in the current model.";
+
+            string imagePath = Path.Combine(ribbonFolder, "Resources", "QPKWorksets_32.png");
 
             if (File.Exists(imagePath))
             {
