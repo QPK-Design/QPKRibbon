@@ -20,6 +20,7 @@ namespace QPKRibbon
 
                 AddKeynoteManagerButton(generalPanel);
                 AddWorksetManagerButton(generalPanel);
+                FindSmallLinesButton(generalPanel);
 
                 return Result.Succeeded;
             }
@@ -117,6 +118,30 @@ namespace QPKRibbon
             image.EndInit();
             image.Freeze();
             return image;
+        }
+        private static void FindSmallLinesButton(RibbonPanel panel)
+        {
+            string ribbonFolder = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? string.Empty;
+            string assemblyPath = Path.Combine(ribbonFolder, "QPKSmallAddins.dll");
+            string className = "QPKSmallAddins.SmallLinesFinder";
+
+            PushButtonData buttonData = new PushButtonData(
+                "QPK_Small_Lines_Finder",
+                "Small Lines\nFinder",
+                assemblyPath,
+                className
+            );
+
+            buttonData.ToolTip = "Sort lines by smallest length up to a user-defined threshold.";
+
+            string imagePath = Path.Combine(ribbonFolder, "Resources", "QPKSmallLinesFinder_32.png");
+
+            if (File.Exists(imagePath))
+            {
+                buttonData.LargeImage = LoadPng(imagePath);
+            }
+
+            panel.AddItem(buttonData);
         }
     }
 }
