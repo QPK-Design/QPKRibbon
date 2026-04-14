@@ -20,6 +20,7 @@ namespace QPKRibbon
 
                 AddKeynoteManagerButton(generalPanel);
                 AddWorksetManagerButton(generalPanel);
+                AddSmallLinesButton(generalPanel);
 
                 return Result.Succeeded;
             }
@@ -99,6 +100,31 @@ namespace QPKRibbon
             buttonData.ToolTip = "Create the predefined QPK worksets in the current model.";
 
             string imagePath = Path.Combine(ribbonFolder, "Resources", "QPKWorksets_32.png");
+
+            if (File.Exists(imagePath))
+            {
+                buttonData.LargeImage = LoadPng(imagePath);
+            }
+
+            panel.AddItem(buttonData);
+        }
+
+        private static void AddSmallLinesButton(RibbonPanel panel)
+        {
+            string ribbonFolder = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? string.Empty;
+            string assemblyPath = Path.Combine(ribbonFolder, "QPKSmallAddins.dll");
+            string className = "QPKSmallAddins.ShowSmallLinesWindowCommand";
+
+            PushButtonData buttonData = new PushButtonData(
+                "QPK_SmallLines",
+                "Small\nLines",
+                assemblyPath,
+                className
+            );
+
+            buttonData.ToolTip = "Select lines in the model and open the Small Lines Finder.";
+
+            string imagePath = Path.Combine(ribbonFolder, "Resources", "QPKSmallLines_32.png");
 
             if (File.Exists(imagePath))
             {
